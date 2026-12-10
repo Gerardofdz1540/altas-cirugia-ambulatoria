@@ -58,6 +58,10 @@ const escXml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g,
     if (v) el.value = v;
     el.addEventListener('change', () => localStorage.setItem('eq_' + el.id, el.value));
   });
+  document.querySelectorAll('[data-persist-raw]').forEach(el => {
+    const v = localStorage.getItem('cfg_' + el.id); if (v) el.value = v;
+    el.addEventListener('change', () => localStorage.setItem('cfg_' + el.id, el.value.trim()));
+  });
   sel.addEventListener('change', ajustarProc); ajustarProc();
   const hdr = () => { $('hdrHosp').textContent = $('hospital').value.trim() || 'Hospital'; };
   $('hospital').addEventListener('input', hdr); hdr();
@@ -213,13 +217,38 @@ async function generarDocx() {
   return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', compression: 'DEFLATE' });
 }
 
+function nombreArchivo() {
+  const exp = up($('exp').value).replace(/[^A-Z0-9-]/g, '') || 'SIN-EXP';
+  const proc = $('proc').value.toUpperCase();
+  const fecha = $('fecha').value || new Date().toLocaleDateString('en-CA');
+  return `${exp}_${proc}_${fecha}.docx`;
+}
+
+$('drive').addEventListener('click', async () => {
+  const url = $('driveUrl').value.trim(), token = $('driveToken').value.trim();
+  if (!url || !token) { $('cfgDrive').open = true; $('cfgDrive').scrollIntoView({ behavior: 'smooth' }); alerta('Primero configura la URL y la clave de tu carpeta de Drive (abajo).'); return; }
+  if (!/^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[\w-]+\/exec$/.test(url)) { alerta('La URL debe ser la de tu aplicación web de Apps Script (termina en /exec).'); return; }
+  if (!$('nombre').value || !$('exp').value) { alerta('Falta nombre o expediente del paciente.'); return; }
+  const btn = $('drive'); btn.disabled = true; alerta('Enviando a Drive…');
+  try {
+    const blob = await generarDocx();
+    const buf = new Uint8Array(await blob.arrayBuffer());
+    let bin = ''; for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    const data = btoa(bin);
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ token, name: nombreArchivo(), data }) });
+    const j = await r.json();
+    alerta(j.ok ? `✓ Guardado en Drive como ${j.name}` : 'Drive rechazó el archivo: ' + j.error);
+  } catch (err) { alerta('No se pudo enviar a Drive: ' + err.message); }
+  finally { btn.disabled = false; }
+});
+
 $('descargar').addEventListener('click', async () => {
   if (!$('nombre').value || !$('exp').value) { alerta('Falta nombre o expediente del paciente.'); return; }
   try {
     const blob = await generarDocx();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `ALTA_${up($('exp').value).replace(/[^A-Z0-9-]/g, '')}.docx`;
+    a.download = nombreArchivo();
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     alerta('Documento generado. Ábrelo en Word para revisar e imprimir.');

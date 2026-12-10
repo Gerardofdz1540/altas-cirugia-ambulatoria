@@ -82,11 +82,21 @@
   <div id="campos"></div>
   <div class="acciones">
     <button id="descargar" class="primario" type="button">⬇ Descargar Word (.docx)</button>
+    <button id="drive" type="button">☁ Enviar a Drive</button>
     <button id="copiar" type="button">Copiar como texto</button>
     <button id="nuevo" type="button">Nuevo paciente</button>
   </div>
   <p id="estado" class="nota"></p>
 </section>
+
+<details id="cfgDrive" class="card">
+  <summary>Configurar envío a Google Drive <span class="opc">(opcional, se guarda solo en este dispositivo)</span></summary>
+  <p class="nota">Necesitas tu propio receptor de Google Apps Script (<a href="https://github.com/Gerardofdz1540/altas-cirugia-ambulatoria/blob/main/drive/INSTRUCCIONES.md" target="_blank" rel="noopener">instrucciones</a>). El archivo se nombra solo con expediente, procedimiento y fecha, sin el nombre del paciente.</p>
+  <div class="grid">
+    <label class="span2">URL de la aplicación web<input id="driveUrl" data-persist-raw placeholder="https://script.google.com/macros/s/.../exec"></label>
+    <label>Clave<input id="driveToken" data-persist-raw type="password"></label>
+  </div>
+</details>
 </main>
 
 <footer>

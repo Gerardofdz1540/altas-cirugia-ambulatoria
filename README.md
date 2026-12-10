@@ -10,6 +10,9 @@ Página web que genera, en formato Word (.docx) y con el formato institucional, 
 3. Revisas y editas cualquier campo.
 4. Descargas el Word listo para imprimir y firmar, o copias el texto.
 
+## Enviar a Google Drive (opcional)
+Cada quien puede conectar su propia carpeta con un receptor de Google Apps Script: ver [drive/INSTRUCCIONES.md](drive/INSTRUCCIONES.md).
+
 ## Privacidad
 Todo ocurre en el navegador. No hay servidor, base de datos, cookies ni analítica. Los datos del paciente no salen del dispositivo y no se guardan. Solo los nombres del equipo quirúrgico se recuerdan en el propio navegador (localStorage) para no reescribirlos.
 
