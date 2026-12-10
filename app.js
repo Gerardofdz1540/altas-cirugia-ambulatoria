@@ -66,6 +66,44 @@ function ajustarProc() {
   if (!p.ladoBilateral && $('lado').value === 'BILATERAL') $('lado').value = 'IZQUIERDA';
   $('sitioBox').hidden = !p.usaSitio;
   if (p.usaSitio) $('sitio').placeholder = p.sitioDefault;
+  pintarOpciones(p);
+}
+
+/* ---------- Campos rápidos del procedimiento ---------- */
+function pintarOpciones(p) {
+  const cont = $('opciones'); cont.innerHTML = '';
+  const ops = p.opciones || [];
+  $('opcionesBox').hidden = !ops.length;
+  for (const op of ops) {
+    const lab = document.createElement('label');
+    let el;
+    if (op.type === 'select') {
+      el = document.createElement('select');
+      for (const [v, t] of op.opts) { const o = document.createElement('option'); o.value = v; o.textContent = t; el.appendChild(o); }
+      el.value = op.def;
+      lab.textContent = op.label;
+    } else if (op.type === 'check') {
+      el = document.createElement('input'); el.type = 'checkbox'; el.checked = !!op.def;
+      lab.className = 'check';
+      lab.appendChild(el); lab.appendChild(document.createTextNode(op.label));
+    } else {
+      el = document.createElement('input');
+      el.type = op.type === 'number' ? 'number' : 'text';
+      if (op.type === 'number') { el.min = 0; el.step = 'any'; }
+      el.value = op.def ?? '';
+      lab.textContent = op.label;
+    }
+    el.dataset.op = op.id; el.dataset.tipo = op.type;
+    if (op.type !== 'check') lab.appendChild(el);
+    cont.appendChild(lab);
+  }
+}
+function leerOpciones() {
+  const o = {};
+  document.querySelectorAll('#opciones [data-op]').forEach(el => {
+    o[el.dataset.op] = el.dataset.tipo === 'check' ? el.checked : el.dataset.tipo === 'text' ? up(el.value) : el.value;
+  });
+  return o;
 }
 
 /* ---------- Generar ---------- */
@@ -82,7 +120,8 @@ $('form').addEventListener('submit', e => {
     lado: $('lado').value,
     sitio: up($('sitio').value) || p.sitioDefault,
     adscritoCita: (/^DRA\b/.test(adscrito) ? 'LA ' : 'EL ') + nombreAds,
-    abx: { auto: null, si: true, no: false }[$('abx').value]
+    abx: { auto: null, si: true, no: false }[$('abx').value],
+    o: leerOpciones()
   };
   const r = p.gen(c);
   const fecha = fmtFecha($('fecha').value);
@@ -91,10 +130,10 @@ $('form').addEventListener('submit', e => {
   datos = {
     FECHA_ING: fecha, FECHA_EGR: fecha, FECHA_QX: fecha, DIAS: '0',
     HORA_PRE: horaPre, HORA_POST: horaPost, HORA_EGR: sumaMin(horaPost, 180),
-    DX_ING: r.dxIng, DX_EGR: r.dxEgr, DX_PRE: r.dxIng, DX_POST: r.dxEgr, QX: r.qx, QX_REAL: r.qx,
+    DX_ING: r.dxIng, DX_EGR: r.dxEgr, DX_PRE: r.dxIng, DX_POST: r.dxEgr, QX: r.qx, QX_REAL: r.qxReal || r.qx,
     HERIDA: r.herida, TIEMPO: String(r.tiempo), CUIDADOS: r.cuidados, RIESGOS_PRE: r.riesgosPre, JUSTIF: r.justif,
     HALLAZGOS: r.hallazgos, TECNICA: r.tecnica, SANGRADO: String(r.sangrado), PATOLOGIA: r.patologia, DRENAJE: r.drenaje,
-    INCIDENTES: 'NINGUNO', RIESGOS_POST: r.riesgosPost, PLAN_POST: r.planPost,
+    INCIDENTES: r.incidentes || 'NINGUNO', RIESGOS_POST: r.riesgosPost, PLAN_POST: r.planPost,
     CIRUJANO: adscrito, AYUDANTES: residentes, ANEST: up($('anest').value) || 'DR. ________',
     INSTR: up($('instr').value) || 'ENF. EN TURNO', CIRC: up($('circ').value) || 'ENF. EN TURNO',
     ANTECEDENTES: r.antecedentes, EVOLUCION: r.evolucion, PENDIENTES: r.pendientes, PLAN: r.plan, ALARMA: r.alarma,

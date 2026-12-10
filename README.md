@@ -6,7 +6,7 @@ Página web que genera, en formato Word (.docx) y con el formato institucional, 
 
 ## Cómo funciona
 1. Capturas nombre, expediente, edad, sexo (CURP opcional) y el procedimiento.
-2. La página propone todos los textos (diagnósticos, técnica, hallazgos, riesgos, plan de manejo con posología, datos de alarma, pendientes).
+2. Llenas los campos rápidos del transoperatorio (p. ej. en la colecistectomía: tipo de vesícula, Parkland, adherencias, subtotal, perforación, drenaje). La página propone todos los textos (diagnósticos, técnica, hallazgos, riesgos, plan de manejo con posología, datos de alarma, pendientes).
 3. Revisas y editas cualquier campo.
 4. Descargas el Word listo para imprimir y firmar, o copias el texto.
 
@@ -14,7 +14,7 @@ Página web que genera, en formato Word (.docx) y con el formato institucional, 
 Todo ocurre en el navegador. No hay servidor, base de datos, cookies ni analítica. Los datos del paciente no salen del dispositivo y no se guardan. Solo los nombres del equipo quirúrgico se recuerdan en el propio navegador (localStorage) para no reescribirlos.
 
 ## Procedimientos incluidos
-Plastia inguinal Lichtenstein (izquierda/derecha/bilateral) · Colecistectomía laparoscópica · Plastia umbilical con malla y con cierre primario · Hernia epigástrica · Resección de lipoma · Quiste epidermoide · Biopsia excisional de ganglio · Drenaje de absceso · Onicocriptosis · Hemorroidectomía Milligan-Morgan · Esfinterotomía lateral interna · Fistulotomía · Quiste pilonidal · Texto libre.
+Plastia inguinal Lichtenstein y hernioplastia TAPP (izquierda/derecha/bilateral) · Colecistectomía laparoscópica · Plastia umbilical (malla preperitoneal, onlay o cierre primario) · Hernia epigástrica · Resección de lipoma · Quiste epidermoide · Biopsia excisional de ganglio · Drenaje de absceso · Onicocriptosis · Hemorroidectomía Milligan-Morgan · Esfinterotomía lateral interna · Fistulotomía · Quiste pilonidal · Texto libre.
 
 Para agregar o cambiar un procedimiento, edita `procedimientos.js`.
 

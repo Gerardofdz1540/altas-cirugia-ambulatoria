@@ -29,3 +29,7 @@ legend{font-weight:700;color:var(--azul);padding:0 6px}
 .fila{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-bottom:10px}
 .campo{margin-bottom:10px}
 footer{max-width:900px;margin:0 auto;padding:8px 16px 32px;font-size:.8rem;color:var(--suave)}
+#opcionesBox{margin-top:14px;border-top:1px dashed var(--borde);padding-top:10px}
+#opcionesBox h3{margin:0 0 10px;font-size:.95rem;color:var(--azul2)}
+label.check{flex-direction:row;align-items:center;gap:8px;font-weight:500;color:var(--texto)}
+label.check input{width:auto;transform:scale(1.2)}
