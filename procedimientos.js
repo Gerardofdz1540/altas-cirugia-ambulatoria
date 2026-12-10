@@ -33,7 +33,7 @@ const COMUN = {
 };
 
 function alarma(extra) {
-  return COMUN.alarmaBase.concat(extra || []).map(t => '- ' + t).join('\n') + '\n' + COMUN.alarmaFin;
+  return 'ACUDIR DE INMEDIATO A URGENCIAS ADULTOS EN CASO DE: ' + COMUN.alarmaBase.concat(extra || []).join('; ') + '.';
 }
 function plan(meds, cuidados, c, abxDefault) {
   const l = ['SE ANEXA RECETA MÉDICA.'];
@@ -41,7 +41,7 @@ function plan(meds, cuidados, c, abxDefault) {
   return l.concat(meds, cuidados).join('\n');
 }
 function evol(c, dxTxt, qxTxt, extra) {
-  return `PACIENTE ${c.pac} DE ${c.edad} AÑOS DE EDAD, CON DIAGNÓSTICO DE ${dxTxt}, SE PROGRAMA DE FORMA ELECTIVA PARA ${qxTxt}. SE REALIZA PROCEDIMIENTO SIN COMPLICACIONES. EN EL POSTQUIRÚRGICO INMEDIATO CON ADECUADA EVOLUCIÓN: HEMODINÁMICAMENTE ESTABLE, TOLERANDO VÍA ORAL, DEAMBULANDO, ${extra || ''}DOLOR CONTROLADO CON ANALGESIA, HERIDA QUIRÚRGICA LIMPIA, SIN SANGRADO ACTIVO. SE DECIDE EGRESO Y SEGUIMIENTO POR CONSULTA EXTERNA.`;
+  return `PACIENTE ${c.pac} DE ${c.edad} AÑOS DE EDAD, CON DIAGNÓSTICO DE ${dxTxt}, SE PROGRAMA PARA ${qxTxt}. PROCEDIMIENTO SIN COMPLICACIONES. EN EL POSTQUIRÚRGICO ESTABLE, TOLERANDO VÍA ORAL, DEAMBULANDO, ${extra || ''}DOLOR CONTROLADO, HERIDA SIN SANGRADO. SE DECIDE EGRESO Y SEGUIMIENTO POR CONSULTA EXTERNA.`;
 }
 function pend(c, puntosDias, histo) {
   const l = [`CITA CON ${c.adscritoCita} EN CONSULTA EXTERNA EN UN MES.`];
