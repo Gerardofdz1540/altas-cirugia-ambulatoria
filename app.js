@@ -57,6 +57,8 @@ const escXml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g,
     el.addEventListener('change', () => localStorage.setItem('eq_' + el.id, el.value));
   });
   sel.addEventListener('change', ajustarProc); ajustarProc();
+  const hdr = () => { $('hdrHosp').textContent = $('hospital').value.trim() || 'Hospital'; };
+  $('hospital').addEventListener('input', hdr); hdr();
 })();
 
 function ajustarProc() {

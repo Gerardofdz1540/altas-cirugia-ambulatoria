@@ -3,21 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generador de altas y notas quirúrgicas · Cirugía ambulatoria</title>
+<title>Servicio de Cirugía General · Altas y notas quirúrgicas</title>
 <meta name="description" content="Genera la nota de alta, la nota prequirúrgica y la nota postquirúrgica de cirugía ambulatoria en formato Word. Todo ocurre en tu navegador: no se envían ni guardan datos de pacientes.">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header>
-  <h1>Altas y notas quirúrgicas</h1>
-  <p class="sub">Cirugía general ambulatoria · Nota de alta + nota prequirúrgica + nota postquirúrgica en Word, con el formato institucional.</p>
+  <h1>Servicio de Cirugía General</h1>
+  <p class="sub"><b id="hdrHosp">Hospital General León</b> · Altas y notas quirúrgicas de cirugía ambulatoria (alta + nota prequirúrgica + nota postquirúrgica en Word, formato institucional)</p>
   <p class="privacidad">🔒 Todo se genera en tu navegador. Ningún dato del paciente sale de tu dispositivo ni se guarda.</p>
 </header>
 
 <main>
 <form id="form" autocomplete="off">
   <section class="card">
-    <h2>1. Paciente</h2>
+    <h2>1. Quién firma <span class="opc">(se recuerda en este dispositivo)</span></h2>
+    <div class="grid">
+      <label>Médico adscrito<input id="adscrito" data-persist required placeholder="DR. APELLIDO MBCG"></label>
+      <label>Residente que elabora<input id="residentes" data-persist required placeholder="DR. APELLIDO R2CG"></label>
+      <label>Hospital<input id="hospital" data-persist value="HOSPITAL GENERAL LEÓN"></label>
+    </div>
+    <p class="nota">Firman las tres notas: adscrito en "sello y firma de médico adscrito" y residente en "nombre, cédula y firma de médico residente". Aparecen como cirujano y ayudante en la nota postquirúrgica.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Paciente</h2>
     <div class="grid">
       <label class="span2">Nombre completo<input id="nombre" required placeholder="APELLIDOS NOMBRE(S)"></label>
       <label>Expediente<input id="exp" required placeholder="26-12345"></label>
@@ -30,7 +40,7 @@
   </section>
 
   <section class="card">
-    <h2>2. Procedimiento</h2>
+    <h2>3. Procedimiento</h2>
     <div class="grid">
       <label class="span2">Procedimiento<select id="proc"></select></label>
       <label id="ladoBox">Lado
@@ -55,11 +65,8 @@
   </section>
 
   <section class="card">
-    <h2>3. Equipo quirúrgico <span class="opc">(se recuerda en este dispositivo)</span></h2>
+    <h2>4. Resto del equipo <span class="opc">(se recuerda en este dispositivo)</span></h2>
     <div class="grid">
-      <label class="span2">Hospital<input id="hospital" data-persist value="HOSPITAL GENERAL LEÓN"></label>
-      <label>Médico adscrito<input id="adscrito" data-persist placeholder="DR. APELLIDO MBCG"></label>
-      <label>Residente(s)<input id="residentes" data-persist placeholder="DR. APELLIDO R2CG"></label>
       <label>Anestesiólogo<input id="anest" data-persist placeholder="DR. APELLIDO"></label>
       <label>Instrumentista<input id="instr" data-persist value="ENF. EN TURNO"></label>
       <label>Circulante<input id="circ" data-persist value="ENF. EN TURNO"></label>
@@ -70,8 +77,8 @@
 </form>
 
 <section id="editor" class="card" hidden>
-  <h2>4. Revisa y ajusta</h2>
-  <p class="aviso">⚠️ El texto es una plantilla basada en el procedimiento estándar. <b>Verifica signos vitales, hallazgos, técnica, sangrado y horarios reales</b> antes de firmar. Lo que firmas es tu responsabilidad, no del generador.</p>
+  <h2>5. Revisa y ajusta</h2>
+  <p class="aviso"><b>BORRADOR:</b> verifica hallazgos antes de firmar. El texto es una plantilla basada en el procedimiento estándar. <b>Verifica signos vitales, hallazgos, técnica, sangrado y horarios reales</b> antes de firmar. Lo que firmas es tu responsabilidad, no del generador.</p>
   <div id="campos"></div>
   <div class="acciones">
     <button id="descargar" class="primario" type="button">⬇ Descargar Word (.docx)</button>
