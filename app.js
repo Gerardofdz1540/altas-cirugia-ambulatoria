@@ -53,7 +53,9 @@ const escXml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g,
   }
   $('fecha').value = new Date().toLocaleDateString('en-CA');
   document.querySelectorAll('[data-persist]').forEach(el => {
-    const v = localStorage.getItem('eq_' + el.id); if (v) el.value = v;
+    let v = localStorage.getItem('eq_' + el.id);
+    if (el.id === 'hospital' && v === 'HOSPITAL GENERAL LEÓN') v = 'HOSPITAL GENERAL DE LEÓN';
+    if (v) el.value = v;
     el.addEventListener('change', () => localStorage.setItem('eq_' + el.id, el.value));
   });
   sel.addEventListener('change', ajustarProc); ajustarProc();
