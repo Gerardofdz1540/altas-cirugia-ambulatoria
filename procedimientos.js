@@ -370,6 +370,60 @@ const PROCEDIMIENTOS = {
     }
   },
 
+  lipomaBilateral: {
+    nombre: 'Resección de lipomas bilaterales (p. ej. hombros)',
+    grupo: 'Piel y tejidos blandos',
+    usaSitio: true, sitioDefault: 'HOMBRO',
+    opciones: [
+      T('tamD', 'Tamaño lado derecho (cm)', '5 X 4'),
+      T('tamI', 'Tamaño lado izquierdo (cm)', '5 X 4'),
+      S('plano', 'Plano', [['SC', 'Subcutáneo'], ['SUBF', 'Subfascial'], ['IM', 'Intramuscular']]),
+      OPT_ANEST('SEDACION'), OPT_DREN(), OPT_PIEL(), N('sang', 'Sangrado total (cc)', 15)
+    ],
+    gen(c) {
+      const o = c.o;
+      /* "Sitio" = región en singular (HOMBRO, BRAZO, MUSLO, FLANCO, REGIÓN ESCAPULAR...) */
+      const z = c.sitio.replace(/S$/, '').replace(/ (DERECHO|IZQUIERDO|BILATERAL)$/, '');
+      const fem = /^REGIÓN|A$/.test(z);
+      const [der, izq] = fem ? ['DERECHA', 'IZQUIERDA'] : ['DERECHO', 'IZQUIERDO'];
+      const zD = `${z} ${der}`, zI = `${z} ${izq}`, zB = `${z} ${der} E ${izq}`;
+      const sup = /HOMBRO|BRAZO|ESCAPUL|DELTOI|TRAPECIO|SUPRAESCAPULAR/.test(z);
+      const planoTxt = { SC: 'EN TEJIDO CELULAR SUBCUTÁNEO', SUBF: 'SUBFASCIAL', IM: 'INTRAMUSCULAR' }[o.plano];
+      const disec = o.plano === 'SC' ? 'TEJIDO CELULAR SUBCUTÁNEO'
+        : o.plano === 'SUBF' ? 'TEJIDO CELULAR SUBCUTÁNEO Y SE APERTURA FASCIA'
+        : 'TEJIDO CELULAR SUBCUTÁNEO, SE APERTURA FASCIA Y SE DIVULSIONAN FIBRAS MUSCULARES EN SENTIDO DE LAS MISMAS';
+      const cierre = `${o.plano !== 'SC' ? 'SE CIERRA FASCIA CON VICRYL 2-0, ' : ''}SE CIERRA ESPACIO MUERTO CON VICRYL 3-0 Y ${pielTxt(o.piel)}`;
+      const d = drenaje(o.dren, 'EN CADA LECHO QUIRÚRGICO');
+      const dx = `LIPOMAS EN ${zB}`;
+      const qx = `RESECCIÓN DE LIPOMAS EN ${zB}`;
+      const lado = (zona, tam) => `SE REALIZA INCISIÓN SOBRE LA TUMORACIÓN DE ${zona} SIGUIENDO LÍNEAS DE TENSIÓN DE LA PIEL, SE DISECA ${disec} HASTA IDENTIFICAR TUMORACIÓN ENCAPSULADA, AMARILLENTA, LOBULADA, DE APROXIMADAMENTE ${tam} CM, SE REALIZA DISECCIÓN ROMA Y CORTANTE DE LA CÁPSULA Y SE EXTRAE PIEZA COMPLETA, LA CUAL SE ROTULA Y ENVÍA A PATOLOGÍA. SE VERIFICA HEMOSTASIA,`;
+      const tecnica = `${anestTxt(o.anest)}, PACIENTE EN DECÚBITO PRONO, PREVIA ANTISEPSIA DE AMBAS REGIONES Y COLOCACIÓN DE CAMPOS ESTÉRILES. `
+        + `LADO DERECHO: ${lado(zD, o.tamD)}${d.tec ? d.tec.replace(' EN CADA LECHO QUIRÚRGICO', '') : ''} ${cierre}. `
+        + `LADO IZQUIERDO: ${lado(zI, o.tamI)}${d.tec ? d.tec.replace(' EN CADA LECHO QUIRÚRGICO', '') : ''} ${cierre}. `
+        + 'SE VERIFICA CUENTA DE GASAS Y MATERIAL COMPLETA. SE COLOCA APÓSITO Y VENDAJE COMPRESIVO EN AMBAS HERIDAS. SE DA POR TERMINADO EL PROCEDIMIENTO SIN COMPLICACIONES.';
+      const r = tejidosBlandos(c, dx, qx,
+        `2 PIEZAS ROTULADAS POR SEPARADO: LIPOMA DE ${zD} Y LIPOMA DE ${zI}`,
+        tecnica,
+        `${zD}: TUMORACIÓN ${planoTxt}, ENCAPSULADA, BLANDA, AMARILLENTA, LOBULADA, DE APROXIMADAMENTE ${o.tamD} CM. ${zI}: TUMORACIÓN ${planoTxt}, ENCAPSULADA, BLANDA, AMARILLENTA, LOBULADA, DE APROXIMADAMENTE ${o.tamI} CM. AMBAS SIN INFILTRACIÓN A ESTRUCTURAS VECINAS.`,
+        `TUMORACIONES EN ${zB} DE CONSISTENCIA BLANDA, MÓVILES, NO DOLOROSAS, DE CRECIMIENTO LENTO.`, o, d);
+      r.tiempo = 60;
+      r.riesgosPost = 'INFECCIÓN DE HERIDAS QUIRÚRGICAS, HEMATOMA, SEROMA, DEHISCENCIA DE HERIDAS, CICATRIZ ENSANCHADA, HIPERTRÓFICA O QUELOIDE (ZONA DE ALTA TENSIÓN), PARESTESIAS LOCALES, RECIDIVA, REINTERVENCIÓN.';
+      r.pendientes = pend(c, '12 A 14', true, o.piel, d.pend);
+      r.plan = plan(COMUN.analgesia, [
+        curacion(o.piel) + ' REALIZAR EN AMBAS HERIDAS.',
+        'MANTENER VENDAJE O PRENDA COMPRESIVA EN AMBAS HERIDAS POR 48-72 HORAS (DISMINUYE SEROMA Y HEMATOMA).',
+        `HIELO INDIRECTO (ENVUELTO EN UN TRAPO) 15-20 MINUTOS EN CADA ${z}, 3-4 VECES AL DÍA POR 3-4 DÍAS.`,
+        ...(sup ? [
+          'NO CARGAR OBJETOS DE MÁS DE 5 KG NI ELEVAR LOS BRAZOS POR ENCIMA DE LA CABEZA CON FUERZA POR 2 SEMANAS; SÍ MOVER LOS BRAZOS EN ACTIVIDADES COTIDIANAS PARA EVITAR RIGIDEZ.',
+          'DORMIR BOCA ARRIBA EVITANDO APOYAR EL PESO SOBRE LAS HERIDAS LOS PRIMEROS 7 DÍAS. NO USAR MOCHILA NI TIRANTES QUE ROCEN LAS HERIDAS.'
+        ] : ['EVITAR ESFUERZOS QUE TENSEN LAS HERIDAS POR 2 SEMANAS; NO APOYAR EL PESO SOBRE LAS HERIDAS LOS PRIMEROS 7 DÍAS.']),
+        'PROTECCIÓN SOLAR DE LAS CICATRICES POR 6 MESES. REPOSO RELATIVO POR 7 DÍAS.'
+      ].concat(d.plan), c, false);
+      r.alarma = alarma(['AUMENTO DE VOLUMEN QUE CRECE O SE SIENTE COMO BOLSA DE LÍQUIDO EN ALGUNA DE LAS HERIDAS', 'MORETÓN QUE CRECE ALREDEDOR DE ALGUNA HERIDA'].concat(sup ? ['ADORMECIMIENTO, DEBILIDAD O INCAPACIDAD PARA MOVER ALGUNO DE LOS BRAZOS'] : []).concat(d.alarma));
+      return r;
+    }
+  },
+
   quiste: {
     nombre: 'Escisión de quiste epidermoide (sebáceo)',
     grupo: 'Piel y tejidos blandos',

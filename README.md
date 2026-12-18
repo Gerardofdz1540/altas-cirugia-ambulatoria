@@ -17,7 +17,7 @@ Cada quien puede conectar su propia carpeta con un receptor de Google Apps Scrip
 Todo ocurre en el navegador. No hay servidor, base de datos, cookies ni analítica. Los datos del paciente no salen del dispositivo y no se guardan. Solo los nombres del equipo quirúrgico se recuerdan en el propio navegador (localStorage) para no reescribirlos.
 
 ## Procedimientos incluidos
-Plastia inguinal Lichtenstein y hernioplastia TAPP (izquierda/derecha/bilateral) · Colecistectomía laparoscópica · Plastia umbilical (malla preperitoneal, onlay o cierre primario) · Hernia epigástrica · Resección de lipoma · Quiste epidermoide · Biopsia excisional de ganglio · Drenaje de absceso · Onicocriptosis · Hemorroidectomía Milligan-Morgan · Esfinterotomía lateral interna · Fistulotomía · Quiste pilonidal · Texto libre.
+Plastia inguinal Lichtenstein y hernioplastia TAPP (izquierda/derecha/bilateral) · Colecistectomía laparoscópica · Plastia umbilical (malla preperitoneal, onlay o cierre primario) · Hernia epigástrica · Resección de lipoma · Resección de lipomas bilaterales (hombros u otra región) · Quiste epidermoide · Biopsia excisional de ganglio · Drenaje de absceso · Onicocriptosis · Hemorroidectomía Milligan-Morgan · Esfinterotomía lateral interna · Fistulotomía · Quiste pilonidal · Texto libre.
 
 Para agregar o cambiar un procedimiento, edita `procedimientos.js`.
 
