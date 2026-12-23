@@ -189,7 +189,7 @@ function valores() {
   const ads = v.CIRUJANO, res = v.AYUDANTES;
   v.FIRMA_ALTA = ads + ' '.repeat(Math.max(8, 94 - ads.length)) + res;
   v.FIRMA_PRE = ads + ' '.repeat(Math.max(8, 68 - ads.length)) + res;
-  v.FIRMA_POST = ads + '\t'.repeat(8) + res;
+  v.FIRMA_POST = ads + '\t'.repeat(res.length > 24 ? 6 : 8) + res;
   return v;
 }
 
